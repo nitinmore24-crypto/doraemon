@@ -3,69 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nitin More | Portfolio</title>
+  <title>Nitin More | Developer Portfolio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       line-height: 1.6;
-      color: #222;
-      background: #f4f6f8;
+      color: #e2e8f0;
+      background: #0f172a;
     }
     header {
-      background: #1e293b;
+      background: linear-gradient(135deg, #1e293b, #0284c7);
       color: #fff;
-      padding: 2rem 1rem;
+      padding: 3.5rem 1rem;
       text-align: center;
     }
+    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.2rem; }
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: #0f172a;
+      padding: 0.6rem 1.4rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.05); }
     nav {
-      background: #0f172a;
+      background: #020617;
       text-align: center;
-      padding: 0.75rem;
+      padding: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
     nav a {
-      color: #fff;
+      color: #cbd5e1;
       text-decoration: none;
       margin: 0 1rem;
-      font-weight: bold;
+      font-weight: 600;
     }
     nav a:hover { color: #38bdf8; }
     section {
-      max-width: 850px;
+      max-width: 900px;
       margin: 2rem auto;
-      background: #fff;
+      background: #1e293b;
       padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
     h2 {
-      margin-bottom: 1rem;
-      color: #1e293b;
+      margin-bottom: 1.2rem;
+      color: #38bdf8;
       border-bottom: 2px solid #38bdf8;
       display: inline-block;
-      padding-bottom: 0.25rem;
+      padding-bottom: 0.3rem;
     }
     .skills span {
       display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 0.4rem 0.8rem;
-      margin: 0.3rem;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 0.45rem 0.9rem;
+      margin: 0.35rem;
       border-radius: 20px;
       font-size: 0.9rem;
       font-weight: bold;
     }
-    .project {
-      margin-bottom: 1.2rem;
-      padding: 1rem;
-      border-left: 4px solid #38bdf8;
-      background: #f8fafc;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
     }
+    .card {
+      padding: 1.2rem;
+      border-radius: 8px;
+      background: #0f172a;
+      border-top: 3px solid #38bdf8;
+    }
+    .card h3 { color: #fff; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.95rem; color: #94a3b8; }
+    a.link { color: #38bdf8; text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
     footer {
       text-align: center;
       padding: 1.5rem;
-      background: #1e293b;
-      color: #cbd5e1;
+      background: #020617;
+      color: #64748b;
       margin-top: 2rem;
     }
   </style>
@@ -74,11 +101,13 @@
 
   <header>
     <h1>Nitin More</h1>
-    <p>Engineering Student | Web Developer | Open Source Enthusiast</p>
+    <p>Engineering Student at SAKEC | Web Developer | Git & GitHub Learner</p>
+    <a href="#projects" class="btn">View My Work</a>
   </header>
 
   <nav>
     <a href="#about">About</a>
+    <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
@@ -87,13 +116,21 @@
   <section id="about">
     <h2>About Me</h2>
     <p>
-      Hi! I am a computer engineering student passionate about building clean web applications,
-      learning version control with Git and GitHub, and exploring modern software development.
+      Hi! I am an engineering student based in Mumbai, passionate about software development,
+      building clean web interfaces, and mastering version control workflows using Git and GitHub.
     </p>
   </section>
 
+  <section id="education">
+    <h2>Education</h2>
+    <div class="card">
+      <h3>Shah & Anchor Kutchhi Engineering College (SAKEC), Mumbai</h3>
+      <p>Bachelor of Engineering (B.E.) — Computer / IT Engineering</p>
+    </div>
+  </section>
+
   <section id="skills">
-    <h2>Skills</h2>
+    <h2>Technical Skills</h2>
     <div class="skills">
       <span>HTML5</span>
       <span>CSS3</span>
@@ -101,29 +138,36 @@
       <span>Git & GitHub</span>
       <span>Python</span>
       <span>C / C++</span>
+      <span>Linux CLI</span>
     </div>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
-    <div class="project">
-      <h3>Git & GitHub Synchronization Lab</h3>
-      <p>Practiced branching, pull requests, tagging, and repository management using Git CLI and GitHub.</p>
-    </div>
-    <div class="project">
-      <h3>Personal Portfolio Website</h3>
-      <p>A responsive single-page portfolio built using semantic HTML5 and modern CSS.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Git & GitHub Synchronization Lab</h3>
+        <p>Implemented repository cloning, branching, pull requests, tagging, and commit reversion workflows.</p>
+      </div>
+      <div class="card">
+        <h3>Dark-Mode Personal Portfolio</h3>
+        <p>Designed a modern responsive portfolio webpage with CSS Grid, sticky navigation, and smooth scrolling.</p>
+      </div>
+      <div class="card">
+        <h3>Mini CLI Task Manager</h3>
+        <p>Built a command-line utility in Python to track daily coding tasks and export logs.</p>
+      </div>
     </div>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>Email: <a href="mailto:nitin.more24@sakec.ac.in">nitin.more24@sakec.ac.in</a></p>
-    <p>GitHub: <a href="https://github.com" target="_blank">https://github.com</a></p>
+    <p>Email: <a class="link" href="mailto:nitin.more24@sakec.ac.in">nitin.more24@sakec.ac.in</a></p>
+    <p>GitHub: <a class="link" href="https://github.com" target="_blank">https://github.com</a></p>
   </section>
 
   <footer>
-    <p>&copy; 2026 Nitin More. All rights reserved.</p>
+    <p>&copy; 2026 Nitin More | Built with HTML & CSS</p>
   </footer>
 
 </body>
